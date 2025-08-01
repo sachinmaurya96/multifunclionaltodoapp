@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo Calendar App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Todo Calendar</h1>
+        <form id="todo-form">
+            <input type="text" id="todo-input" placeholder="Title (required)" autocomplete="off" required style="flex:1 0 130px;min-width:130px;">
+            <input type="datetime-local" id="todo-datetime" required>
+            <select id="todo-status">
+                <option value="pending" selected>Pending</option>
+                <option value="inprogress">In Progress</option>
+                <option value="completed">Completed</option>
+            </select>
+            <button type="submit">Add</button>
+            <textarea id="todo-desc" placeholder="Task details (optional, multi-line)" style="flex:1 0 100%;min-width:100%;max-width:100%;margin-top:8px;border-radius:8px;padding:8px 10px;border:1.5px solid #e4bee3;resize:vertical;font-size:1em;"></textarea>
+        </form>
+        <div id="calendar-wrapper">
+            <div id="calendar-header"></div>
+            <div id="calendar-grid"></div>
+        </div>
+    </div>
+    <div id="modal-overlay" class="hidden">
+        <div id="modal-dialog">
+            <div id="modal-header">
+                <span id="modal-date-label"></span>
+                <button id="modal-close">&times;</button>
+            </div>
+            <ul id="modal-tasks-list"></ul>
+        </div>
+    </div>
+    <div id="details-overlay" class="hidden">
+        <div id="details-dialog">
+            <div id="details-header">
+                <span id="details-title"></span>
+                <button id="details-close">&times;</button>
+            </div>
+            <div id="details-body"></div>
+            <div id="details-extra"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
